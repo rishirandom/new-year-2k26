@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year My Love</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow-y:auto;
+    background: radial-gradient(circle at bottom, #3b004f, #000);
+    font-family:'Poppins', sans-serif;
+    color:white;
+}
+
+/* Firecrackers */
+.fire{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:gold;
+    border-radius:50%;
+    animation:blast 1.5s infinite;
+    opacity:0;
+}
+@keyframes blast{
+    0%{transform:scale(0);opacity:1;}
+    100%{transform:scale(20);opacity:0;}
+}
+
+.container{
+    text-align:center;
+    padding:40px 20px;
+}
+
+h1{
+    font-family:'Great Vibes', cursive;
+    font-size:3.5rem;
+    margin-bottom:5px;
+}
+
+.sub{
+    font-size:1.5rem;
+    margin-bottom:30px;
+}
+
+/* Balloons year */
+.year{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin-bottom:50px;
+}
+
+.balloon{
+    position:relative;
+    width:80px;
+    height:100px;
+    border-radius:50%;
+    background:linear-gradient(#ff6b6b,#c92a2a);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:3.5rem;
+    font-weight:bold;
+    animation:drop 2s ease-out forwards;
+}
+
+.balloon:nth-child(2){background:linear-gradient(#ffd43b,#fab005);}
+.balloon:nth-child(3){background:linear-gradient(#69db7c,#2f9e44);}
+.balloon:nth-child(4){background:linear-gradient(#74c0fc,#1864ab);}
+
+.balloon::after{
+    content:"";
+    position:absolute;
+    width:2px;
+    height:90px;
+    background:white;
+    top:100%;
+    left:50%;
+}
+
+@keyframes drop{
+    from{transform:translateY(-350px);opacity:0;}
+    to{transform:translateY(0);opacity:1;}
+}
+
+.fly{
+    animation:flyUp 2s forwards;
+}
+@keyframes flyUp{
+    to{transform:translateY(-450px);opacity:0;}
+}
+
+/* Message */
+.message{
+    max-width:820px;
+    margin:0 auto;
+    background:rgba(255,255,255,0.12);
+    padding:32px;
+    border-radius:22px;
+    line-height:1.95;
+    font-size:1.07rem;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<35;i++){
+    let f=document.createElement("div");
+    f.className="fire";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*100+"vh";
+    f.style.animationDelay=Math.random()*2+"s";
+    document.body.appendChild(f);
+}
+</script>
+
+<div class="container">
+    <h1>🎉 Happy New Year 🎉</h1>
+    <div class="sub">Chotu Golu Molu 💖🥺✨</div>
+
+    <div class="year">
+        <div class="balloon">2</div>
+        <div class="balloon">0</div>
+        <div class="balloon">2</div>
+        <div class="balloon" id="last">5</div>
+    </div>
+
+    <div class="message">
+        <p>
+            Happy New Year…  
+            par ye sirf ek date change hone ki baat nahi hai.  
+            Ye us safar ki shuruaat hai  
+            jahan <b>hum dono</b> ek-dusre ka haath pakad kar chalna chahte hain 🥺
+        </p>
+
+        <p>
+            In <b>5 months</b> mein humne sirf pyaar nahi kiya,  
+            humne ek-dusre ko samjha,  
+            kabhi chup reh kar, kabhi lad kar,  
+            par har baar dil se ek-dusre ke paas wapas aa kar.
+        </p>
+
+        <p>
+            Ye sach hai…  
+            hum dono kabhi strong hote hain,  
+            kabhi thak jaate hain,  
+            kabhi toot se jaate hain.  
+            Par jo baat sabse zyada important hai wo ye —  
+            <b>hum dono akela nahi ladenge.</b>
+        </p>
+
+        <p>
+            Jab tum kamzor mehsoos karogi,  
+            main tumhara haath pakadunga.  
+            Jab main girunga,  
+            tum mujhe sambhalogi.  
+            Hum problems se bhaagenge nahi,  
+            <b>hum unka saamna saath mil-kar karenge.</b>
+        </p>
+
+        <p>
+            Future perfect nahi hoga…  
+            par mujhe yakeen hai  
+            ki <b>hum dono mil-kar use khubsurat bana sakte hain.</b>  
+            Thoda pyaar, thoda patience,  
+            aur bohot saara saath.
+        </p>
+
+        <p>
+            Main ye naya saal is umeed ke saath shuru karna chahta hoon  
+            ki hum ek-dusre ke saath  
+            haste hue, rote hue,  
+            <b>lekin hamesha saath, happily rahenge.</b> ❤️
+        </p>
+
+        <p>
+            Agar kabhi tumhe lage ki sab bhari ho raha hai,  
+            bas itna yaad rakhna —  
+            <b>tum aur main, hum…</b>  
+            aur ye “hum” hi meri sabse badi taaqat hai 💖
+        </p>
+    </div>
+</div>
+
+<script>
+setTimeout(()=>{
+    let last=document.getElementById("last");
+    last.classList.add("fly");
+    setTimeout(()=>{
+        last.innerText="6";
+        last.classList.remove("fly");
+        last.style.animation="drop 2s ease-out forwards";
+    },2000);
+},3000);
+</script>
+
+</body>
+</html>
